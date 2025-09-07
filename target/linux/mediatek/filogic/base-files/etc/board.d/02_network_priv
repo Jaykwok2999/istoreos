@@ -36,6 +36,16 @@ mediatek_setup_macs()
 	[ -n "$label_mac" ] && ucidef_set_label_macaddr $label_mac
 }
 
+remove_default_network()
+{
+	jq -e '."network"' /etc/board.json >/dev/null
+	if [ $? -eq 0 ]; then
+		jq 'del('."network"')' /etc/board.json > /etc/board.json.tmp
+		mv /etc/board.json.tmp /etc/board.json
+	fi
+}
+
+remove_default_network
 board_config_update
 board=$(board_name)
 mediatek_setup_interfaces $board
