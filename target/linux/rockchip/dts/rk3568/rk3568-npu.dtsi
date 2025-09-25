@@ -12,15 +12,8 @@
 	};
 };
 
-/*
-&vdd_npu {
-	regulator-init-microvolt = <900000>;
-	regulator-always-on;
-	regulator-boot-on;
-};
-
 &power {
-	vcc-supply = <&vdd_npu>;
+	// vcc-supply = <&vdd_npu>;
 	// These power domains are grouped by VD_NPU
 	power-domain@RK3568_PD_NPU {
 		reg = <RK3568_PD_NPU>;
@@ -31,7 +24,6 @@
 		#power-domain-cells = <0>;
 	};
 };
-*/
 
 / {
 
@@ -74,6 +66,7 @@
 			91001    100000  3
 		>;
 		rockchip,pvtm-ch = <0 5>;
+		rockchip,init-freq = <900000>;
 
 		/* RK3568 && RK3568M npu OPPs */
 		opp-200000000 {
